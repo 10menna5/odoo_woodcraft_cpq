@@ -3,8 +3,12 @@
     'author':"Menna Mahrous",
     'category':"",
     'version':"17.0.1.0.0",
-    'depends':['base'],
-    'data':[],
+    'depends':['base','sale_management'],
+    'data':[
+'security/ir.model.access.csv',
+        "wizard/cpq_wizard.xml",
+        "views/sale_order_view.xml"
+    ],
     'assets':{},
-    'application':True
+    'application':False
 }

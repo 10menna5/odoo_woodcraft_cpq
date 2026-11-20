@@ -1,0 +1,15 @@
+<odoo>
+    <record id="add_cpq_options" model="ir.ui.view">
+        <field name="name">Add CPQ options</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+<xpath expr="//field[@name='order_line']/tree/control/create[@name='add_product_control']" position="after">
+    <button name="action_add_kitchen" string="Add a kitchen" type="object" class="btn-link" context="{'order_id': parent.id}"/>
+    <button name="action_add_wardrobe" string="Add a wardrobe" type="object" class="btn-link" context="{'order_id': parent.id}"/>
+</xpath>
+
+        </field>
+
+    </record>
+</odoo>

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_materials,access.materials,model_materials,,1,1,1,1
+access_finish,access.finish,model_finish,,1,1,1,1
+access_countertop,access.countertop,model_countertop,,1,1,1,1
+access_accessories,access.accessories,model_accessories,,1,1,1,1
+access_accessories_order,access.accessories.order,model_accessories_order,,1,1,1,1
+access_cpq_config,access.cpq.config,model_cpq_config,,1,1,1,1
