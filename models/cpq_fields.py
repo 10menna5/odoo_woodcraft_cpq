@@ -41,13 +41,13 @@ class Accessories_order(models.Model):
     quantity=fields.Integer(default=1)
     config_id=fields.Many2one('cpq.config',required=True, ondelete='cascade')
 
-    subtotal_price=fields.Float(compute='_compute_total_price')
+    subtotal_price=fields.Float(compute='_compute_total_price' ,store=True)
 
     @api.depends('type_id','quantity')
     def _compute_total_price(self):
         for rec in self:
-            rec.subtotal_price=rec.quantity*(10)
-            # rec.type_id.price
+            rec.subtotal_price=rec.quantity*(rec.type_id.price)
+            #
 
 
 

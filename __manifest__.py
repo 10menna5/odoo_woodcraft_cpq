@@ -7,7 +7,10 @@
     'data':[
 'security/ir.model.access.csv',
         "wizard/cpq_wizard.xml",
-        "views/sale_order_view.xml"
+        "views/sale_order_view.xml",
+        "views/menus.xml",
+        "data/cpq_data.xml"
+
     ],
     'assets':{},
     'application':False

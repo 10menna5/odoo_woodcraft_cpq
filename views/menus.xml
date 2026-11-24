@@ -1,0 +1,65 @@
+<odoo>
+        <record id="cpq_conf_action" model="ir.actions.act_window">
+        <field name="name">CPQ configurations record</field>
+        <field name="res_model">cpq.config</field>
+    </record>
+    <menuitem id="cpq_conf_menu"
+              name="CPQ Configurations"
+              parent="sale.product_menu_catalog"
+              action="cpq_conf_action"/>
+
+
+    <record id="Materials_action" model="ir.actions.act_window">
+        <field name="name">Materials record</field>
+        <field name="res_model">materials</field>
+    </record>
+    <menuitem id="materials_menu"
+              name="Materials"
+              parent="sale.product_menu_catalog"
+              action="Materials_action"/>
+
+
+        <record id="finish_action" model="ir.actions.act_window">
+        <field name="name">finish record</field>
+        <field name="res_model">finish</field>
+    </record>
+    <menuitem id="finish_menu"
+              name="finish"
+              parent="sale.product_menu_catalog"
+              action="finish_action"/>
+
+
+
+    <record id="countertop_action" model="ir.actions.act_window">
+        <field name="name">countertop record</field>
+        <field name="res_model">countertop</field>
+    </record>
+    <menuitem id="countertop_menu"
+              name="countertop"
+              parent="sale.product_menu_catalog"
+              action="countertop_action"/>
+
+    <record id="accessories_action" model="ir.actions.act_window">
+        <field name="name">accessories record</field>
+        <field name="res_model">accessories</field>
+    </record>
+    <menuitem id="accessories_menu"
+              name="accessories"
+              parent="sale.product_menu_catalog"
+              action="accessories_action"/>
+
+
+
+
+<!--    <menuitem id="accessories_order_menu"-->
+<!--              name="Accessories_orders"-->
+<!--              parent="sale.product_menu_catalog"-->
+<!--              action="accessories_order_action"/>-->
+<!--    <record id="accessories_order_action" model="ir.actions.act_window">-->
+<!--        <field name="name">accessories lines record</field>-->
+<!--        <field name="res_model">accessories.order</field>-->
+<!--    </record>-->
+
+
+
+</odoo>

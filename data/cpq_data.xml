@@ -1,0 +1,15 @@
+<odoo>
+    <data noupdate="1">
+        <record id="product_custom_kitchen" model="product.product">
+            <field name="name">Custom Kitchen</field>
+            <field name="type">service</field>
+            <field name="list_price">0.0</field>
+        </record>
+
+        <record id="product_custom_wardrobe" model="product.product">
+            <field name="name">Custom Wardrobe</field>
+            <field name="type">service</field>
+            <field name="list_price">0.0</field>
+        </record>
+    </data>
+</odoo>

@@ -8,10 +8,10 @@
   <group>
             <group>
                 <field name="line_type" readonly="1"/>
-                <field name="Material_id" required="1"/>
+                <field name="Material_id" required="1" options="{'no_create': True}"/>
             </group>
             <group>
-                <field name="Finish_type" required="1"/>
+                <field name="Finish_type" required="1" options="{'no_create': True}"/>
             </group>
         </group>
 
@@ -22,7 +22,7 @@
                 <field name="wall_meters"/>
             </group>
             <group>
-                <field name="Countertop_type"/>
+                <field name="Countertop_type"  options="{'no_create': True}"/>
                 <field name="Countertop_lenght"
                        invisible="not Countertop_type"/>
             </group>
@@ -39,6 +39,7 @@
                 <field name="Doors_counts"/>
                 <field name="Door_type" invisible="Doors_counts == 0"/>
             </group>
+           <group><field name="subtotal_price" readonly="1"/></group>
         </group>
                 <notebook>
                     <page string="Accessories line">
@@ -47,7 +48,7 @@
                                  <control>
                                     <create name="add_accessory_control" string="Add an accessory"/>
                                  </control>
-                                 <field name="type_id"/>
+                                 <field name="type_id"  options="{'no_create': True}"/>
                                  <field name="quantity"/>
                                  <field name="subtotal_price"/>
                              </tree>
@@ -57,6 +58,8 @@
                 <field name="notes"/>
             </page>
                 </notebook>
+                             <group><field name="subtotal_price" readonly="1"/></group>
+
               </sheet>
                 <footer>
                     <button string="Confirm &amp; Add" type="object" name="action_confirm_cpq" class="btn-primary"/>
