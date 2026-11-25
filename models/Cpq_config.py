@@ -37,6 +37,9 @@ class CpqConfig(models.Model):
         compute="_compute_subtotal_price",
         store=True
     )
+    total_cost=fields.Float(
+        compute="_compute_subtotal_price",
+        store=True)
 
     @api.constrains('base_meters', 'wall_meters',"Height","Width")
     def _check_meters(self):
@@ -78,6 +81,7 @@ class CpqConfig(models.Model):
             accessories_cost = sum(rec.Access_ids.mapped('subtotal_price'))
 
             cost = material_cost * (1 + waste) + countertop_cost + accessories_cost
+            rec.total_cost=cost
             rec.subtotal_price = cost * (1 + margin)
 
     def action_confirm_cpq(self):
@@ -96,5 +100,6 @@ class CpqConfig(models.Model):
                 'name': description,
                 'product_uom_qty': 1,
                 'price_unit': self.subtotal_price,
+                'purchase_price': self.total_cost,
             })
             self.order_line_id = new_line.id

@@ -1,7 +1,19 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_materials,access.materials,model_materials,,1,1,1,1
-access_finish,access.finish,model_finish,,1,1,1,1
-access_countertop,access.countertop,model_countertop,,1,1,1,1
-access_accessories,access.accessories,model_accessories,,1,1,1,1
-access_accessories_order,access.accessories.order,model_accessories_order,,1,1,1,1
-access_cpq_config,access.cpq.config,model_cpq_config,,1,1,1,1
+access_materials_engineer,materials engineer,model_materials,group_cpq_engineer,1,0,0,0
+access_materials_manager,materials manager,model_materials,group_cpq_manager,1,1,1,1
+access_materials_accountant,materials accountant,model_materials,group_cpq_accountant,1,0,0,0
+access_finish_engineer,finish engineer,model_finish,group_cpq_engineer,1,0,0,0
+access_finish_manager,finish manager,model_finish,group_cpq_manager,1,1,1,1
+access_finish_accountant,finish accountant,model_finish,group_cpq_accountant,1,0,0,0
+access_countertop_engineer,countertop engineer,model_countertop,group_cpq_engineer,1,0,0,0
+access_countertop_manager,countertop manager,model_countertop,group_cpq_manager,1,1,1,1
+access_countertop_accountant,countertop accountant,model_countertop,group_cpq_accountant,1,0,0,0
+access_accessories_engineer,accessories engineer,model_accessories,group_cpq_engineer,1,0,0,0
+access_accessories_manager,accessories manager,model_accessories,group_cpq_manager,1,1,1,1
+access_accessories_accountant,accessories accountant,model_accessories,group_cpq_accountant,1,0,0,0
+access_cpq_config_engineer,config engineer,model_cpq_config,group_cpq_engineer,1,1,1,1
+access_cpq_config_manager,config manager,model_cpq_config,group_cpq_manager,1,1,1,1
+access_cpq_config_accountant,config accountant,model_cpq_config,group_cpq_accountant,1,0,0,0
+access_accessories_order_engineer,acc order engineer,model_accessories_order,group_cpq_engineer,1,1,1,1
+access_accessories_order_manager,acc order manager,model_accessories_order,group_cpq_manager,1,1,1,1
+access_accessories_order_accountant,acc order accountant,model_accessories_order,group_cpq_accountant,1,0,0,0

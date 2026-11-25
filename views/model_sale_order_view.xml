@@ -1,0 +1,21 @@
+<xpath expr="//header" position="inside">
+    <button name="action_request_approval"
+            string="Request Approval"
+            type="object"
+            class="btn-warning"
+            invisible="not cpq_needs_approval or cpq_approval_state in ('waiting', 'approved') or state not in ('draft', 'sent')"/>
+
+    <button name="action_cpq_approve"
+            string="Approve Margin"
+            type="object"
+            class="btn-success"
+            groups="woodcraft_cpq.group_cpq_manager"
+            invisible="cpq_approval_state != 'waiting'"/>
+
+    <button name="action_cpq_reject"
+            string="Reject Margin"
+            type="object"
+            class="btn-danger"
+            groups="woodcraft_cpq.group_cpq_manager"
+            invisible="cpq_approval_state != 'waiting'"/>
+</xpath>
