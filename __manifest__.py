@@ -10,7 +10,9 @@
         "views/sale_order_line_view.xml",
         "views/model_sale_order_view.xml",
         "views/menus.xml",
-        "data/cpq_data.xml"
+        "data/cpq_data.xml",
+        'reports/quotation_report.xml',
+
 
     ],
     'assets':{},

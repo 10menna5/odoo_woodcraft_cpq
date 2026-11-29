@@ -1,21 +1,43 @@
-<xpath expr="//header" position="inside">
-    <button name="action_request_approval"
-            string="Request Approval"
-            type="object"
-            class="btn-warning"
-            invisible="not cpq_needs_approval or cpq_approval_state in ('waiting', 'approved') or state not in ('draft', 'sent')"/>
+<odoo>
+    <record id="view_order_form_cpq_approval" model="ir.ui.view">
+        <field name="name">sale.order.form.cpq.approval</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
 
-    <button name="action_cpq_approve"
-            string="Approve Margin"
-            type="object"
-            class="btn-success"
-            groups="woodcraft_cpq.group_cpq_manager"
-            invisible="cpq_approval_state != 'waiting'"/>
+            <!-- buttons + the hidden fields they depend on -->
+            <xpath expr="//header" position="inside">
+                <field name="cpq_needs_approval" invisible="1"/>
+                <field name="cpq_approval_state" invisible="1"/>
 
-    <button name="action_cpq_reject"
-            string="Reject Margin"
-            type="object"
-            class="btn-danger"
-            groups="woodcraft_cpq.group_cpq_manager"
-            invisible="cpq_approval_state != 'waiting'"/>
-</xpath>
+                <button name="action_cpq_request_approval"
+                        string="Request Approval"
+                        type="object"
+                        class="btn-warning"
+                        invisible="not cpq_needs_approval or cpq_approval_state in ('waiting', 'approved') or state not in ('draft', 'sent')"/>
+
+                <button name="action_cpq_approve"
+                        string="Approve Margin"
+                        type="object"
+                        class="btn-success"
+                        groups="woodcraft_cpq.group_cpq_manager"
+                        invisible="cpq_approval_state != 'waiting'"/>
+
+                <button name="action_cpq_reject"
+                        string="Reject Margin"
+                        type="object"
+                        class="btn-danger"
+                        groups="woodcraft_cpq.group_cpq_manager"
+                        invisible="cpq_approval_state != 'waiting'"/>
+            </xpath>
+
+            <!-- show the approval status on the form -->
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="cpq_approval_state"
+                       invisible="cpq_approval_state == 'none' or not cpq_needs_approval"
+                       readonly="1"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

@@ -3,6 +3,9 @@ from odoo import models,fields,api
 class model_sale_order(models.Model):
     _inherit = 'sale.order.line'
 
+    cpq_config_ids = fields.One2many(
+        'cpq.config', 'order_line_id', string='CPQ Details')
+
     def _open_cpq_wizard(self, line_type):
         order_id = self.env.context.get('order_id')
 

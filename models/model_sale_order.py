@@ -13,6 +13,23 @@ class SaleOrder(models.Model):
     ], string='CPQ Approval Status', default='none',
         copy=False, tracking=True)
 
+    cpq_needs_approval = fields.Boolean(
+        compute='_compute_cpq_needs_approval', store=True)
+
+    @api.depends('order_line.purchase_price',
+                 'order_line.product_uom_qty',
+                 'amount_untaxed')
+    def _compute_cpq_needs_approval(self):
+        min_margin = self._get_min_margin_percent()
+        for order in self:
+            margin = order._get_order_margin_percent()
+            needs = margin is not None and margin < min_margin
+            order.cpq_needs_approval = needs
+            if (not needs
+                    and order.state in ('draft', 'sent')
+                    and order.cpq_approval_state != 'none'):
+                order.cpq_approval_state = 'none'
+
     def _get_order_margin_percent(self):
         self.ensure_one()
         cost = sum(l.purchase_price * l.product_uom_qty
