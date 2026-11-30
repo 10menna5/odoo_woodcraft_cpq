@@ -106,22 +106,22 @@ Defined under the **CPQ** category (`module_category_cpq`):
 ## Screenshots
 
 ### 1. Kitchen Configurator Wizard
-![Kitchen Configurator Wizard](screenshots/cpq_wizard_Kitchen.png)
+![Kitchen Configurator Wizard](docs/screenshots/cpq_wizard_Kitchen.png)
 
 ### 2. Wardrobe Configurator Wizard
-![Wardrobe Configurator Wizard](screenshots/cpq_wizard_Wardrobe.png)
+![Wardrobe Configurator Wizard](docs/screenshots/cpq_wizard_Wardrobe.png)
 
 ### 3. Low-Margin Approval Request
-![Low-Margin Approval Request](screenshots/approval.png)
+![Low-Margin Approval Request](docs/screenshots/approval.png)
 
 ### 4. Manager Approval Workflow
-![Manager Approval Workflow](screenshots/approval_workflow.png)
+![Manager Approval Workflow](docs/screenshots/approval_workflow.png)
 
 ### 5. Chatter Notification to Engineer
-![Chatter Notification](screenshots/Chatter_Notification.png)
+![Chatter Notification](docs/screenshots/Chatter_Notification.png)
 
 ### 6. Monthly Quotation Analysis (Pivot Report)
-![Monthly Pivot Report](screenshots/pivot_report.png)
+![Monthly Pivot Report](docs/screenshots/pivot_report.png)
 
 ## Test Cases Verification
 
