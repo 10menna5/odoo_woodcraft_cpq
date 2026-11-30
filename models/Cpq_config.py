@@ -41,16 +41,6 @@ class CpqConfig(models.Model):
         compute="_compute_subtotal_price",
         store=True)
 
-    @api.constrains('base_meters', 'wall_meters',"Height","Width")
-    def _check_meters(self):
-        for rec in self:
-            if rec.line_type == 'kitchen' and rec.Countertop_lenght <= 0:
-                raise ValidationError("Please enter valid countertop length for kitchens.")
-            if rec.Height<= 0 and rec.line_type == 'wardrobe':
-                raise ValidationError("Please enter valid Height meters (greater than 0).")
-            if rec.Width <= 0 and rec.line_type == 'wardrobe':
-                raise ValidationError("Please enter valid Width meters (greater than 0).")
-
     @api.depends(
         'line_type', 'base_meters', 'wall_meters',
         'Width', 'Height',
@@ -81,25 +71,54 @@ class CpqConfig(models.Model):
             accessories_cost = sum(rec.Access_ids.mapped('subtotal_price'))
 
             cost = material_cost * (1 + waste) + countertop_cost + accessories_cost
-            rec.total_cost=cost
+            rec.total_cost = cost
             rec.subtotal_price = cost * (1 + margin)
 
+    @api.constrains('line_type', 'base_meters', 'wall_meters',
+                    'Countertop_type', 'Countertop_lenght', 'Width', 'Height')
+    def _check_meters(self):
+        for rec in self:
+            if rec.line_type == 'kitchen':
+                if rec.base_meters <= 0 and rec.wall_meters <= 0:
+                    raise ValidationError("Enter the base or wall units length.")
+                if rec.Countertop_type and rec.Countertop_lenght <= 0:
+                    raise ValidationError("Enter a valid countertop length.")
+            elif rec.Width <= 0 or rec.Height <= 0:
+                raise ValidationError("Width and height must be greater than 0.")
+
     def action_confirm_cpq(self):
-            order_id = self.env.context.get('default_order_id')
+        self.ensure_one()
+        order = self.order_id or self.env['sale.order'].browse(
+            self.env.context.get('default_order_id'))
+        if not order:
+            raise ValidationError("Open this form from a quotation.")
+        if not (self.Material_id and self.Finish_type):
+            raise ValidationError("Please select a material and a finish.")
 
-            if self.line_type == 'kitchen':
-                product = self.env.ref('woodcraft_cpq.product_custom_kitchen')
-            else:
-                product = self.env.ref('woodcraft_cpq.product_custom_wardrobe')
+        product = self.env.ref(
+            'woodcraft_cpq.product_custom_kitchen' if self.line_type == 'kitchen'
+            else 'woodcraft_cpq.product_custom_wardrobe')
 
-            description = f"{product.name} - Material: {self.Material_id.name}, Finish: {self.Finish_type.name}"
+        if self.line_type == 'kitchen':
+            size = f"Base {self.base_meters:g} m, Wall {self.wall_meters:g} m"
+        else:
+            size = f"{self.Width:g} x {self.Height:g} x {self.Depth:g} m"
+        name = (f"{product.name} - {self.Material_id.name} / "
+                f"{self.Finish_type.name}, {size}")
 
-            new_line = self.env['sale.order.line'].create({
-                'order_id': order_id,
+        vals = {
+            'name': name,
+            'price_unit': self.subtotal_price,
+            'purchase_price': self.total_cost,
+        }
+        if self.order_line_id:
+            self.order_line_id.write(vals)  # update, don't duplicate
+        else:
+            self.order_line_id = self.env['sale.order.line'].create({
+                **vals,
+                'order_id': order.id,
                 'product_id': product.id,
-                'name': description,
                 'product_uom_qty': 1,
-                'price_unit': self.subtotal_price,
-                'purchase_price': self.total_cost,
             })
-            self.order_line_id = new_line.id
+        self.order_id = order
+        return {'type': 'ir.actions.act_window_close'}

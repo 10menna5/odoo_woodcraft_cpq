@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- 1. The report action: adds "Furniture Quotation" to the Print menu -->
+    <!--  The report action: adds "Furniture Quotation" to the Print menu -->
     <record id="action_report_cpq_quotation" model="ir.actions.report">
         <field name="name">Furniture Quotation</field>
         <field name="model">sale.order</field>
@@ -13,7 +13,7 @@
         <field name="binding_type">report</field>
     </record>
 
-    <!-- 2. The QWeb template that draws the PDF -->
+    <!--  The QWeb template that draws the PDF -->
     <template id="report_cpq_quotation">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">

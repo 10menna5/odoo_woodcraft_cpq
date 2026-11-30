@@ -16,6 +16,36 @@ class SaleOrder(models.Model):
     cpq_needs_approval = fields.Boolean(
         compute='_compute_cpq_needs_approval', store=True)
 
+    cpq_total_cost = fields.Float(
+        string="CPQ Cost", compute='_compute_cpq_margin', store=True,
+        groups="woodcraft_cpq.group_cpq_manager")
+    cpq_margin_percent = fields.Float(
+        string="CPQ Margin (%)", compute='_compute_cpq_margin', store=True,
+        group_operator='avg', groups="woodcraft_cpq.group_cpq_manager")
+
+    cpq_confirmed_count = fields.Integer(
+        string="Confirmed Orders",
+        compute='_compute_cpq_confirmed_count',
+        store=True,
+        groups="woodcraft_cpq.group_cpq_manager"
+    )
+    cpq_quotation_count = fields.Integer(
+        string="Total Quotations",
+        default=1,
+        groups="woodcraft_cpq.group_cpq_manager"
+    )
+    @api.depends('state')
+    def _compute_cpq_confirmed_count(self):
+        for order in self:
+            order.cpq_confirmed_count = 1 if order.state in ('sale', 'done') else 0
+    @api.depends('order_line.purchase_price',
+                 'order_line.product_uom_qty', 'amount_untaxed')
+    def _compute_cpq_margin(self):
+        for order in self:
+            order.cpq_total_cost = sum(
+                l.purchase_price * l.product_uom_qty for l in order.order_line)
+            order.cpq_margin_percent = order._get_order_margin_percent() or 0.0
+
     @api.depends('order_line.purchase_price',
                  'order_line.product_uom_qty',
                  'amount_untaxed')

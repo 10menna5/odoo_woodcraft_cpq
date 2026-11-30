@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Pivot: rows = month, columns = order state, measures = Count + Avg Margin -->
+<record id="view_cpq_analysis_pivot" model="ir.ui.view">
+    <field name="name">sale.order.cpq.analysis.pivot</field>
+    <field name="model">sale.order</field>
+    <field name="arch" type="xml">
+        <pivot string="Quotation Analysis" sample="1">
+            <field name="create_date" interval="month" type="row"/>
+            <field name="cpq_quotation_count" type="measure"/>
+            <field name="cpq_confirmed_count" type="measure"/>
+            <field name="cpq_margin_percent" type="measure"/>
+        </pivot>
+    </field>
+</record>
+
+    <!-- Graph: bars per month, split by order state -->
+    <record id="view_cpq_analysis_graph" model="ir.ui.view">
+        <field name="name">sale.order.cpq.analysis.graph</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <graph string="Quotation Analysis" type="bar" sample="1">
+                <field name="create_date" interval="month"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Action: exclude cancelled orders so Total = valid quotations -->
+    <record id="action_cpq_analysis" model="ir.actions.act_window">
+        <field name="name">Quotation Analysis</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="domain">[('state', '!=', 'cancel')]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_cpq_analysis_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_cpq_analysis_graph')})]"/>
+    </record>
+
+    <!-- Menu: Sales / Reporting / Quotation Analysis (managers only) -->
+    <menuitem id="menu_cpq_analysis"
+              name="Quotation Analysis"
+              parent="sale.menu_sale_report"
+              action="action_cpq_analysis"
+              sequence="50"
+              groups="woodcraft_cpq.group_cpq_manager"/>
+
+</odoo>

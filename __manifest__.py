@@ -12,6 +12,7 @@
         "views/menus.xml",
         "data/cpq_data.xml",
         'reports/quotation_report.xml',
+            "views/cpq_analysis.xml"
 
 
     ],
